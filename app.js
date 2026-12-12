@@ -118,7 +118,8 @@ function bindCrewThumbs(root){
 function sectionOf(v){ var s=v.section||'wsj'; return s==='home'?'wsj':s; }  /* "home" = old name for "wsj" */
 function render(el,section){
   var list=VIDEOS.filter(function(v){return sectionOf(v)===section});
-  list=list.filter(function(v){return v.vertical}).concat(list.filter(function(v){return !v.vertical}));
+  /* DP Work keeps the exact order listed in videos.js; other pages list verticals first */
+  if(section!=='dp') list=list.filter(function(v){return v.vertical}).concat(list.filter(function(v){return !v.vertical}));
   if(section==='crew'){
     el.className='grid grid-crew';
     el.innerHTML=list.map(cardCrew).join('');

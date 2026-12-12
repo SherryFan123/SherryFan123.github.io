@@ -38,11 +38,11 @@ window.VIDEOS = [
   { title: "Christiane Amanpour — The Amanpour Hour & Covering War in Gaza | The Daily Show", source: "https://www.youtube.com/watch?v=d7JvuQPFG7E", section: "crew" },
   { title: "Jon Stewart’s DNC Recap: Oprah Calls Out Cat Ladies, Dem Vibes & Kamala’s Moment | The Daily Show", source: "https://www.youtube.com/watch?v=e_gkEviOWIk", section: "crew" },
   { title: "Jon Stewart Tackles the RNC and Trump Assassination Attempt | The Daily Show", source: "https://www.youtube.com/watch?v=u8yL3I_6Oco", section: "crew" },
-  { title: "Sucka", source: "media/dp-sucka-sfx.mp4", poster: "media/dp-sucka-sfx.jpg", vertical: true, section: "dp" },  // SUCKA SFX.mov — guessed title
-  { title: "Sucka (Draft)", source: "media/dp-draft-website.mp4", poster: "media/dp-draft-website.jpg", section: "dp" },  // DRAFT Website.mp4 — guessed title
-  { title: "Mountain Valley Spring Water", source: "media/dp-mountainvalley-ad-v4-4k.mp4", poster: "media/dp-mountainvalley-ad-v4-4k.jpg", section: "dp" },  // MountainValley_ad_v4_4K.mp4
-  { title: "Redwoods", source: "media/dp-new-1.mp4", poster: "media/dp-new-1.jpg", section: "dp" },  // dp-new-1.mp4
-  { title: "YSL MYSLF", source: "media/dp-ysl-myslf.mp4", poster: "media/dp-ysl-myslf.jpg", section: "dp" },  // ysl-myslf.mp4
   { title: "GIDE Dental Surgery", source: "media/dp-gide-surgery.mp4", poster: "media/dp-gide-surgery.jpg", section: "dp" },  // GIDE Surgery Edit v1 (16x9).mp4
+  { title: "Redwoods", source: "media/dp-new-1.mp4", poster: "media/dp-new-1.jpg", section: "dp" },  // dp-new-1.mp4
+  { title: "Mountain Valley Spring Water", source: "media/dp-mountainvalley-ad-v4-4k.mp4", poster: "media/dp-mountainvalley-ad-v4-4k.jpg", section: "dp" },  // MountainValley_ad_v4_4K.mp4
+  { title: "YSL MYSLF", source: "media/dp-ysl-myslf.mp4", poster: "media/dp-ysl-myslf.jpg", section: "dp" },  // ysl-myslf.mp4
+  { title: "Clothing Campaign", source: "media/dp-draft-website.mp4", poster: "media/dp-draft-website.jpg", section: "dp" },  // DRAFT Website.mp4 — guessed title
+  { title: "Clothing Campaign", source: "media/dp-sucka-sfx.mp4", poster: "media/dp-sucka-sfx.jpg", vertical: true, section: "dp" },  // SUCKA SFX.mov — guessed title
 // @@VIDEOS@@
 ];
