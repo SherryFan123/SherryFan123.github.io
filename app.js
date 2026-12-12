@@ -91,6 +91,57 @@ function setupCard(el,io){
 }
 
 
+/* ---------- DP Work only: "Full Screen" label, top-left inside the video (appears on hover; no new tab) ---------- */
+function fsElement(){ return document.fullscreenElement||document.webkitFullscreenElement||null; }
+function addFullscreen(el){
+  var frame=el.querySelector('.frame'),vid=frame.querySelector('video'),ctl=el.ctl;
+  if(!vid||!ctl) return;
+  var btn=document.createElement('button');
+  btn.type='button'; btn.className='fs'; btn.setAttribute('aria-label','Full screen');
+  btn.textContent='Full Screen';
+  frame.appendChild(btn);
+  function soundOn(){ /* same one-sound-at-a-time rule as clicking a video */
+    if(Sound.cur&&Sound.cur!==ctl) Sound.cur.mute();
+    ctl.unmute(); Sound.cur=ctl;
+  }
+  var entered=false;
+  function onChange(){
+    var f=fsElement();
+    if(f&&(f===vid||f===frame)){ entered=true; soundOn(); }
+    if(f&&f===frame){ /* phones: keep rotation free so turning the phone sideways fills the landscape screen */
+      try{ if(screen.orientation&&screen.orientation.unlock) screen.orientation.unlock(); }catch(err){}
+    }
+    else if(entered&&!f){ entered=false; } /* exiting: leave sound as it is */
+  }
+  document.addEventListener('fullscreenchange',onChange);
+  document.addEventListener('webkitfullscreenchange',onChange);
+  /* iOS Safari native video fullscreen */
+  vid.addEventListener('webkitbeginfullscreen',function(){ entered=true; soundOn(); });
+  vid.addEventListener('webkitendfullscreen',function(){ entered=false; });
+  function go(e){
+    e.preventDefault(); e.stopPropagation();
+    /* fullscreen the frame (holds the video + Return button) so custom buttons can show */
+    var target=frame, req=null;
+    if(frame.requestFullscreen) req='requestFullscreen';
+    else if(frame.webkitRequestFullscreen) req='webkitRequestFullscreen';
+    var ios=function(){ if(vid.webkitEnterFullscreen){ try{ vid.webkitEnterFullscreen(); }catch(err){} } };
+    if(!req){ ios(); return; }
+    try{ var p=target[req](); if(p&&p.catch) p.catch(ios); }catch(err){ ios(); }
+  }
+  btn.addEventListener('click',go);
+  var ret=document.createElement('button');
+  ret.type='button'; ret.className='fs ret'; ret.textContent='Return'; ret.setAttribute('aria-label','Return to DP Work');
+  frame.appendChild(ret);
+  ret.addEventListener('click',function(e){
+    e.preventDefault(); e.stopPropagation();
+    var ex=document.exitFullscreen||document.webkitExitFullscreen||document.webkitCancelFullScreen;
+    if(ex&&fsElement()){ try{ var p=ex.call(document); if(p&&p.catch) p.catch(function(){}); }catch(err){} }
+  });
+  ret.addEventListener('keydown',function(e){ e.stopPropagation(); });
+  btn.addEventListener('keydown',function(e){ e.stopPropagation(); });
+}
+
+
 /* ---------- Production Crew: clean thumbnail, iframe loads + plays only on click ---------- */
 function cardCrew(v){
   var yt=youtubeId(v.source);
@@ -133,6 +184,7 @@ function render(el,section){
     if(e.isIntersecting) c.play(); else c.pause();
   })},{threshold:.25});
   el.querySelectorAll('.v').forEach(function(c){ setupCard(c,io); });
+  if(section==='dp') el.querySelectorAll('.v').forEach(addFullscreen);
 }
 
 var PAGES=[['wsj-app','./','WSJ App'],['wsj','wsj.html','WSJ'],['crew','production-crew.html','Production Crew'],['dp','dp-work.html','DP Work']];
